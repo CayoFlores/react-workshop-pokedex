@@ -1,0 +1,61 @@
+.box-search {
+  width: 213px;
+  height: 328px;
+  border-radius: 16px;
+  padding: 8px;
+  margin-bottom: 36px;
+  img {
+    width: 144px;
+    height: 144px;
+    object-fit: cover;
+  }
+}
+
+.poke-name {
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  text-align: center;
+  vertical-align: middle;
+  text-transform: capitalize;
+}
+.poke-index {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 16px;
+  text-align: center;
+  vertical-align: middle;
+}
+.box-types {
+  width: 110px;
+  gap: 8px;
+}
+
+.box-info {
+  width: 177px;
+  height: 48px;
+  gap: 24px;
+  font-size: 12px;
+  font-weight: 400;
+  & > div {
+    text-align: center;
+    color: #64748b;
+    & > div {
+      color: #0f172a;
+      gap: 8px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+  }
+}
+
+.vertical-line {
+  background-color: #e0e0e0;
+  width: 1px;
+  height: 48px;
+}
+
+.box-button{
+    margin-top: 32px;
+    width: 178px;
+}
