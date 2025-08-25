@@ -1,12 +1,17 @@
-import { Form, useLoaderData, useNavigation } from "react-router-dom";
+import { Form, useActionData, useLoaderData, useNavigation } from "react-router-dom";
 import TextInput from "../../components/TextInput";
 import Button from "../../components/Button";
 import styles from "./Profile.module.css";
+import Message from "../../components/Message";
+interface ActionData {
+  error?: string;
+  message?: string;
+}
 export default function Profile() {
   const navigation = useNavigation();
   const isSubmitting = navigation.state === "submitting";
   const user = useLoaderData();
-
+    const action = useActionData() as ActionData;
   return (
     <div
       className={`${styles["pt"]} d-flex d-flex-column d-justify-center d-align-center`}
@@ -63,6 +68,8 @@ export default function Profile() {
           Update
         </Button>
       </Form>
+      {action?.message && <Message variant="success">{action.message}</Message>}
+      {action?.error && <Message variant="error">{action.error}</Message>}
     </div>
   );
 }
