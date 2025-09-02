@@ -10,12 +10,14 @@ import Profile, { profileLoader } from "./app/Profile";
 import { actionSearch } from "./app/Search";
 import { profileAction } from "./app/Profile/action";
 import { authLoader } from "./layouts/AuthLayout";
+import ErrorPage from "./components/ErrorPage";
 
 export const router = createBrowserRouter([
   {
     path: "auth",
     element: <AuthLayout />,
     loader: authLoader,
+    // errorElement: <ErrorPage />,
     children: [
       { path: "login", element: <Login />, action: loginAction },
       { path: "signup", element: <Signup />, action: signupAction },
@@ -25,6 +27,7 @@ export const router = createBrowserRouter([
     path: "/",
     element: <AppLayout />,
     loader: appLoader,
+    errorElement: <ErrorPage />,
     children: [
       { path: "search", element: <Search />, action: actionSearch },
       { path: "favorites", element: <Favorites /> },

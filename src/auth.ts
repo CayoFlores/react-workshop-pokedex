@@ -66,7 +66,13 @@ export const authProvider = {
         "Authorization": `Bearer ${authProvider.token}`,
       },
     };
+    
     const response = await fetch(url, options);
+    
+    if(response.status==401){
+      this.logout()
+      // window.location.reload()
+    }
     if (!response.ok) {
       const error = await response.json();
       throw new Error(error.errors || "Error al obtener el perfil");
